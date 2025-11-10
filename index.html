@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5C4033">
+    <meta name="description" content="Vintage Rolodex - Mobile PWA Demo">
+    <title>Vintage Rolodex - Mobile PWA Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .demo-header h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .demo-header p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .phone-frame {
+            background: #000;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            aspect-ratio: 9 / 19.5;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            flex: 1;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screen-content {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Theme Styles */
+        .theme-vintage .phone-screen {
+            background: linear-gradient(135deg, #f5f5dc 0%, #fffaf0 100%);
+        }
+
+        .theme-vintage .header {
+            background: #5C4033;
+            color: #F5F5DC;
+            border-bottom: 3px solid #B08D57;
+        }
+
+        .theme-vintage .contact-card {
+            background: #F5F5DC;
+            border: 2px solid #5C4033;
+            color: #1D1D1D;
+        }
+
+        .theme-vintage .contact-card .tag {
+            background: #B08D57;
+            color: white;
+        }
+
+        .theme-vintage .btn-theme {
+            background: #5C4033;
+            color: #F5F5DC;
+        }
+
+        .theme-artdeco .phone-screen {
+            background: linear-gradient(135deg, #FFFFF0 0%, #F0FFFF 100%);
+        }
+
+        .theme-artdeco .header {
+            background: #1B4D3E;
+            color: #F4E4C1;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        .theme-artdeco .contact-card {
+            background: #FFFFF0;
+            border: 2px solid #1B4D3E;
+            color: #1D1D1D;
+        }
+
+        .theme-artdeco .contact-card .tag {
+            background: #D4AF37;
+            color: #1B4D3E;
+        }
+
+        .theme-artdeco .btn-theme {
+            background: #1B4D3E;
+            color: #F4E4C1;
+        }
+
+        .theme-diner .phone-screen {
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4E1 100%);
+        }
+
+        .theme-diner .header {
+            background: #C41E3A;
+            color: #FFFACD;
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .theme-diner .contact-card {
+            background: #FFFACD;
+            border: 2px solid #C41E3A;
+            color: #1D1D1D;
+        }
+
+        .theme-diner .contact-card .tag {
+            background: #FFD700;
+            color: #C41E3A;
+        }
+
+        .theme-diner .btn-theme {
+            background: #C41E3A;
+            color: #FFFACD;
+        }
+
+        .theme-harvest .phone-screen {
+            background: linear-gradient(135deg, #F0E68C 0%, #DEB887 100%);
+        }
+
+        .theme-harvest .header {
+            background: #6B4423;
+            color: #F5DEB3;
+            border-bottom: 3px solid #CD853F;
+        }
+
+        .theme-harvest .contact-card {
+            background: #FFFACD;
+            border: 2px solid #6B4423;
+            color: #1D1D1D;
+        }
+
+        .theme-harvest .contact-card .tag {
+            background: #CD853F;
+            color: white;
+        }
+
+        .theme-harvest .btn-theme {
+            background: #6B4423;
+            color: #F5DEB3;
+        }
+
+        .theme-memphis .phone-screen {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        .theme-memphis .header {
+            background: #FF006E;
+            color: #000;
+            border-bottom: 3px solid #00D9FF;
+        }
+
+        .theme-memphis .contact-card {
+            background: #FFD60A;
+            border: 2px solid #FF006E;
+            color: #000;
+        }
+
+        .theme-memphis .contact-card .tag {
+            background: #00D9FF;
+            color: #000;
+        }
+
+        .theme-memphis .btn-theme {
+            background: #FF006E;
+            color: #000;
+        }
+
+        .theme-walnut .phone-screen {
+            background: linear-gradient(135deg, #F5F5F5 0%, #E8E8E8 100%);
+        }
+
+        .theme-walnut .header {
+            background: #3E2723;
+            color: #D7CCC8;
+            border-bottom: 3px solid #8D6E63;
+        }
+
+        .theme-walnut .contact-card {
+            background: #FAFAFA;
+            border: 2px solid #3E2723;
+            color: #1D1D1D;
+        }
+
+        .theme-walnut .contact-card .tag {
+            background: #8D6E63;
+            color: white;
+        }
+
+        .theme-walnut .btn-theme {
+            background: #3E2723;
+            color: #D7CCC8;
+        }
+
+        .header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .header-title {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-bar {
+            padding: 10px 15px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .contact-card {
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-name {
+            font-weight: bold;
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            font-size: 0.85em;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .tags-container {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .tag {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .theme-selector {
+            padding: 15px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .theme-btn {
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .theme-btn:active {
+            transform: scale(0.95);
+        }
+
+        .theme-btn.active {
+            border: 3px solid #333;
+        }
+
+        .demo-info {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .demo-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #5C4033;
+            border-radius: 5px;
+        }
+
+        .feature-item h3 {
+            color: #5C4033;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .theme-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .theme-card {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+
+        .theme-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .theme-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .vintage-card {
+            background: linear-gradient(135deg, #5C4033 0%, #8B6F47 100%);
+        }
+
+        .artdeco-card {
+            background: linear-gradient(135deg, #1B4D3E 0%, #2D7A6F 100%);
+        }
+
+        .diner-card {
+            background: linear-gradient(135deg, #C41E3A 0%, #E63946 100%);
+        }
+
+        .harvest-card {
+            background: linear-gradient(135deg, #6B4423 0%, #8B6F47 100%);
+        }
+
+        .memphis-card {
+            background: linear-gradient(135deg, #FF006E 0%, #00D9FF 100%);
+        }
+
+        .walnut-card {
+            background: linear-gradient(135deg, #3E2723 0%, #5D4037 100%);
+        }
+
+        @media (max-width: 768px) {
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-header h1 {
+                font-size: 2em;
+            }
+
+            .theme-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #5C4033;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>📱 Vintage Rolodex Mobile PWA Demo</h1>
+            <p>Experience the nostalgic contact manager on your smartphone</p>
+        </div>
+
+        <div class="demo-info">
+            <h2>Welcome to Vintage Rolodex</h2>
+            <p>This interactive demo showcases the Vintage Rolodex application as it appears on mobile devices. The interface is fully responsive and works on iPhones, iPads, and Android phones. Use the theme selector to switch between six beautiful themes and see how the app adapts to each aesthetic.</p>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <h3>📋 Contact Management</h3>
+                    <p>Add, edit, and organize your contacts with ease. Mark favorites and organize with tags.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🎨 Six Themes</h3>
+                    <p>Choose from Vintage, Art-Deco, Diner, Harvest, Memphis, and Walnut themes.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🔍 Smart Search</h3>
+                    <p>Search by name or tag. Filter contacts instantly with alphabetical navigation.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📱 Responsive Design</h3>
+                    <p>Perfectly optimized for all screen sizes - phones, tablets, and desktops.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>⚡ Offline Ready</h3>
+                    <p>Works completely offline. Access your contacts anytime, anywhere.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>💾 Data Control</h3>
+                    <p>Export and import your contacts. Your data stays on your device.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-grid">
+            <div>
+                <div class="phone-frame theme-vintage" id="demoPhone">
+                    <div class="phone-screen">
+                        <div class="header">
+                            <span class="header-title">Rolodex</span>
+                            <div class="header-icons">
+                                <button class="icon-btn">🔍</button>
+                                <button class="icon-btn">⚙️</button>
+                            </div>
+                        </div>
+
+                        <input type="text" class="search-bar" placeholder="Search contacts...">
+
+                        <div class="screen-content">
+                            <div class="contact-card">
+                                <div class="contact-name">Sarah Johnson</div>
+                                <div class="contact-info">📞 (555) 123-4567</div>
+                                <div class="contact-info">📧 sarah@example.com</div>
+                                <div class="tags-container">
+                                    <span class="tag">Work</span>
+                                    <span class="tag">VIP</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-card">
+                                <div class="contact-name">Michael Chen</div>
+                                <div class="contact-info">📞 (555) 234-5678</div>
+                                <div class="contact-info">📧 michael@example.com</div>
+                                <div class="tags-container">
+                                    <span class="tag">Personal</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-card">
+                                <div class="contact-name">Emma Davis</div>
+                                <div class="contact-info">📞 (555) 345-6789</div>
+                                <div class="contact-info">📧 emma@example.com</div>
+                                <div class="tags-container">
+                                    <span class="tag">Work</span>
+                                    <span class="tag">Project</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="theme-selector">
+                            <button class="theme-btn btn-theme active" onclick="switchTheme('vintage')">Vintage</button>
+                            <button class="theme-btn btn-theme" onclick="switchTheme('artdeco')">Art-Deco</button>
+                            <button class="theme-btn btn-theme" onclick="switchTheme('diner')">Diner</button>
+                            <button class="theme-btn btn-theme" onclick="switchTheme('harvest')">Harvest</button>
+                            <button class="theme-btn btn-theme" onclick="switchTheme('memphis')">Memphis</button>
+                            <button class="theme-btn btn-theme" onclick="switchTheme('walnut')">Walnut</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="demo-info" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                    <h2>Interactive Demo</h2>
+                    <p><strong>Try it now:</strong> Click on any theme button in the phone screen to see the app transform instantly!</p>
+                    
+                    <h3 style="margin-top: 20px; color: #333;">Six Beautiful Themes:</h3>
+                    
+                    <div class="theme-showcase">
+                        <div class="theme-card vintage-card">
+                            <h3>Vintage</h3>
+                            <p>Classic leather and brass aesthetic</p>
+                        </div>
+                        <div class="theme-card artdeco-card">
+                            <h3>Art-Deco</h3>
+                            <p>Luxurious geometric elegance</p>
+                        </div>
+                        <div class="theme-card diner-card">
+                            <h3>Diner</h3>
+                            <p>1950s Americana charm</p>
+                        </div>
+                        <div class="theme-card harvest-card">
+                            <h3>Harvest</h3>
+                            <p>1970s earthy warmth</p>
+                        </div>
+                        <div class="theme-card memphis-card">
+                            <h3>Memphis</h3>
+                            <p>1980s pop art energy</p>
+                        </div>
+                        <div class="theme-card walnut-card">
+                            <h3>Walnut</h3>
+                            <p>Modern minimalist sophistication</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 20px; font-size: 0.95em; color: #666;">
+                        <strong>📲 Install on your device:</strong> The Vintage Rolodex PWA can be installed directly on your iPhone, iPad, or Android phone. Just visit the app URL and select "Add to Home Screen" or "Install app" from your browser menu.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-info">
+            <h2>How to Install on Your Device</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div>
+                    <h3 style="color: #5C4033; margin-bottom: 10px;">📱 iPhone / iPad</h3>
+                    <ol style="color: #666; line-height: 1.8;">
+                        <li>Open Safari</li>
+                        <li>Navigate to the app URL</li>
+                        <li>Tap Share button</li>
+                        <li>Select "Add to Home Screen"</li>
+                        <li>Tap "Add"</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 style="color: #5C4033; margin-bottom: 10px;">🤖 Android Phone / Tablet</h3>
+                    <ol style="color: #666; line-height: 1.8;">
+                        <li>Open Chrome</li>
+                        <li>Navigate to the app URL</li>
+                        <li>Tap Menu (three dots)</li>
+                        <li>Select "Install app"</li>
+                        <li>Confirm installation</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Vintage Rolodex v2.0 - Mobile PWA Demo | © 2025 All Rights Reserved</p>
+            <p>This demo showcases the responsive design and theme switching capabilities of the Vintage Rolodex application.</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTheme(theme) {
+            const demoPhone = document.getElementById('demoPhone');
+            
+            // Remove all theme classes
+            demoPhone.classList.remove('theme-vintage', 'theme-artdeco', 'theme-diner', 'theme-harvest', 'theme-memphis', 'theme-walnut');
+            
+            // Add the selected theme class
+            demoPhone.classList.add('theme-' + theme);
+            
+            // Update active button
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Initialize with vintage theme
+        document.addEventListener('DOMContentLoaded', function() {
+            switchTheme('vintage');
+        });
+    </script>
+</body>
+</html>
